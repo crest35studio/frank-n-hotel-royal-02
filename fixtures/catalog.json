@@ -1,0 +1,244 @@
+[
+  {
+    "id": "10000000-0000-4000-8000-000000000001",
+    "slug": "royal-presidential-suite",
+    "draft": {
+      "name": "Royal Presidential Suite",
+      "badge": "ROYAL COLLECTION",
+      "description": "The Royal Presidential Suite is a category apart — not merely a room, but a private residence within the hotel. Featuring a dedicated butler on call throughout your stay, separate living and formal dining rooms, a private terrace overlooking Effurun GRA, and a master bathroom appointed with the finest materials. This is Frank N Hotels Royal at its most uncompromising — reserved for guests who understand that true luxury begins where standards end.",
+      "price_ngn": 450000,
+      "max_guests": 4,
+      "amenities": [
+        "Dedicated personal butler",
+        "Private terrace with city view",
+        "Separate living and dining rooms",
+        "Grand king-size signature bed",
+        "Spa-grade master bathroom",
+        "Private in-suite dining, any hour",
+        "Curated premium minibar",
+        "Dedicated high-speed Wi-Fi line",
+        "Multi-zone climate control",
+        "Enhanced in-suite security"
+      ],
+      "photos": [
+        {
+          "src": "royal-presidential-suite.jpg",
+          "alt": "Royal Presidential Suite — Master Bedroom"
+        },
+        {
+          "src": "royal-presidential-suite-2.jpg",
+          "alt": "Royal Presidential Suite — Second Bedroom"
+        },
+        {
+          "src": "royal-presidential-suite-3.jpg",
+          "alt": "Royal Presidential Suite — Living Room"
+        },
+        {
+          "src": "royal-presidential-suite-4.jpg",
+          "alt": "Royal Presidential Suite — Lounge & Open Kitchen"
+        },
+        {
+          "src": "royal-presidential-suite-5.jpg",
+          "alt": "Royal Presidential Suite — Private Kitchen"
+        }
+      ]
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000002",
+    "slug": "presidential-suite",
+    "draft": {
+      "name": "Presidential Suite",
+      "badge": "SIGNATURE COLLECTION",
+      "description": "The Presidential Suite is the pinnacle of the Frank N Hotels Royal experience — expansive, elegant, and intentionally private. It features a generous lounge, a beautifully appointed bedroom, refined finishing details, premium bathroom comforts, and elevated concierge attention throughout your stay.",
+      "price_ngn": 350000,
+      "max_guests": 4,
+      "amenities": [
+        "King-size signature bed",
+        "Private lounge area",
+        "Premium ensuite bathroom",
+        "In-suite dining service",
+        "Priority concierge attention",
+        "High-speed Wi-Fi",
+        "Premium climate control",
+        "Curated minibar",
+        "In-suite security safe",
+        "Large Smart TV"
+      ],
+      "photos": [
+        {
+          "src": "presidential-suite.jpg",
+          "alt": "Presidential Suite — Master Bedroom"
+        },
+        {
+          "src": "presidential-suite-2.jpg",
+          "alt": "Presidential Suite — TV Lounge"
+        },
+        {
+          "src": "presidential-suite-3.jpg",
+          "alt": "Presidential Suite — Sitting Room"
+        },
+        {
+          "src": "presidential-suite-4.jpg",
+          "alt": "Presidential Suite — Bedroom & En-suite"
+        },
+        {
+          "src": "presidential-suite-5.jpg",
+          "alt": "Presidential Suite — Desk & TV Wall"
+        }
+      ]
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000003",
+    "slug": "suite",
+    "draft": {
+      "name": "Suite",
+      "badge": "PRESTIGE COLLECTION",
+      "description": "Our Suite balances extra room with quiet sophistication — ideal for guests who appreciate a more expansive stay. A generous sleeping area, comfortable seating zone, refined finishes, and thoughtful service make it perfect for business, leisure, or extended indulgence.",
+      "price_ngn": 250000,
+      "max_guests": 4,
+      "amenities": [
+        "King-size bed with premium linen",
+        "Separate sitting area",
+        "Well-appointed ensuite",
+        "Comfortable work desk",
+        "High-speed Wi-Fi",
+        "Climate control",
+        "Stocked minibar",
+        "In-room safe",
+        "Tea & coffee station",
+        "Smart TV"
+      ],
+      "photos": [
+        {
+          "src": "suite-2.jpg",
+          "alt": "Suite — TV Lounge & Entertainment Wall"
+        },
+        {
+          "src": "suite.jpg",
+          "alt": "Suite — Master Bedroom"
+        },
+        {
+          "src": "suite-7.jpg",
+          "alt": "Suite — Living Area"
+        },
+        {
+          "src": "suite-8.jpg",
+          "alt": "Suite — Bedroom & TV Overview"
+        }
+      ]
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000004",
+    "slug": "executive-room",
+    "draft": {
+      "name": "Executive Room",
+      "badge": "EXECUTIVE CLASS",
+      "description": "The Executive Room is crafted for guests who value efficiency without sacrificing elegance. It blends refined comfort, a dedicated work setup, premium bedding, and the warmth of attentive hospitality — perfect for business travel and polished short stays.",
+      "price_ngn": 180000,
+      "max_guests": 4,
+      "amenities": [
+        "King-size bed",
+        "Premium walk-in shower",
+        "Dedicated work desk & USB ports",
+        "High-speed Wi-Fi",
+        "Climate control",
+        "Minibar",
+        "In-room safe",
+        "Coffee & tea station",
+        "Smart TV",
+        "Full concierge service"
+      ],
+      "photos": [
+        {
+          "src": "suite-3.jpg",
+          "alt": "Executive Room — Bedroom"
+        },
+        {
+          "src": "executive-room.jpg",
+          "alt": "Executive Room — Detail"
+        },
+        {
+          "src": "executive-room-2.jpg",
+          "alt": "Executive Room — Sitting Area"
+        }
+      ]
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000005",
+    "slug": "deluxe-room",
+    "draft": {
+      "name": "Deluxe Room",
+      "badge": "DELUXE COLLECTION",
+      "description": "The Deluxe Room introduces guests to a higher level of comfort with plush bedding, elegant finishes, and a sense of calm that feels instantly restorative. It is designed for travellers who want understated luxury without compromise.",
+      "price_ngn": 120000,
+      "max_guests": 4,
+      "amenities": [
+        "Queen or king-size bed",
+        "Premium shower suite",
+        "High-speed Wi-Fi",
+        "Climate control",
+        "Welcome minibar",
+        "In-room safe",
+        "Tea & coffee station",
+        "Smart TV",
+        "Full concierge service",
+        "Complimentary breakfast"
+      ],
+      "photos": [
+        {
+          "src": "suite-4.jpg",
+          "alt": "Deluxe Room — Bedroom"
+        },
+        {
+          "src": "deluxe-room.jpg",
+          "alt": "Deluxe Room — Detail"
+        },
+        {
+          "src": "deluxe-room-2.jpg",
+          "alt": "Deluxe Room — Corridor"
+        }
+      ]
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000006",
+    "slug": "standard-room",
+    "draft": {
+      "name": "Standard Room",
+      "badge": "ESSENTIAL COMFORT",
+      "description": "The Standard Room offers the Frank N Hotels Royal standard in its most accessible form — neat, warm, comfortable, and thoughtfully equipped. It is ideal for guests who want reliable comfort, tasteful interiors, and attentive service throughout their stay.",
+      "price_ngn": 105000,
+      "max_guests": 4,
+      "amenities": [
+        "Comfortable queen-size bed",
+        "Modern private bathroom",
+        "High-speed Wi-Fi",
+        "Climate control",
+        "Smart TV",
+        "In-room safe",
+        "Tea & coffee station",
+        "Royal Concierge support",
+        "Complimentary breakfast",
+        "Daily bottled water"
+      ],
+      "photos": [
+        {
+          "src": "suite-5.jpg",
+          "alt": "Standard Room — Bedroom"
+        },
+        {
+          "src": "standard-room.jpg",
+          "alt": "Standard Room — Detail"
+        },
+        {
+          "src": "standard-room-2.jpg",
+          "alt": "Standard Room — Room entrance & greenery"
+        }
+      ]
+    }
+  }
+]
