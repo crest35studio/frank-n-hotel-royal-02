@@ -2,6 +2,7 @@ export const config=window.FRANKN_CONFIG||{};
 export const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const money=value=>'₦'+Number(value||0).toLocaleString('en-NG',{maximumFractionDigits:2});
 export const label=value=>String(value||'').replace(/_/g,' ');
+export const bookingStatusLabel=booking=>booking.status==='awaiting_payment'&&booking.payment_status==='verified'?'Awaiting manager confirmation':label(booking.status);
 export async function api(action,data={},token) {
   if(!config.enabled)throw new Error('The upgrade is awaiting connection and release checks.');
   const headers={'Content-Type':'application/json'};
