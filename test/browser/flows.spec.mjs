@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
-test.beforeEach(async({page})=>{
+test.beforeEach(async({page,baseURL})=>{
   // No external APIs, real messages or third-party scripts during synthetic browser checks.
-  await page.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1:4176')?route.continue():route.abort());
+  await page.route('**/*',route=>new URL(route.request().url()).origin===new URL(baseURL).origin?route.continue():route.abort());
 });
 test('roles have appropriate screens and bank editing is exclusive',async({page})=>{
   await page.goto('/frank-n-hotel-admin.html');
@@ -45,7 +45,7 @@ test('category draft, image upload and publication appear on the public site',as
   await page.locator('#sm-reserve-btn').click();
   await expect(page.locator('input[name="suite"]:checked')).toHaveValue('Synthetic Garden Suite');
 });
-test('guest request, manager approval, payment report, verification and confirmation',async({page})=>{
+test('guest request, manager approval, payment report, verification and confirmation',async({page,baseURL})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/');
   const date=new Date();date.setUTCDate(date.getUTCDate()+15);const ci=date.toISOString().slice(0,10);date.setUTCDate(date.getUTCDate()+2);const co=date.toISOString().slice(0,10);
@@ -61,7 +61,7 @@ test('guest request, manager approval, payment report, verification and confirma
   const ref=(await page.locator('#bk-p4 strong').first().textContent()).trim();
   // Obtain the local guest capability from the public response; never production data.
   const records=await page.request.post('/api',{headers:{Authorization:'Bearer preview-manager'},data:{action:'bookings.list'}});const b=(await records.json()).find(b=>b.reference===ref);
-  const manager=await page.context().newPage();await manager.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:4176')?r.continue():r.abort());
+  const manager=await page.context().newPage();await manager.route('**/*',r=>new URL(r.request().url()).origin===new URL(baseURL).origin?r.continue():r.abort());
   await manager.goto('/frank-n-hotel-admin.html#booking='+b.id);
   await manager.getByLabel('I have checked availability for these dates').check();
   await manager.getByLabel('Amount the guest should pay').fill('210000');

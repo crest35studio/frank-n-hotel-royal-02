@@ -83,7 +83,7 @@ export async function verifyLink(token,secret) {
   } catch {throw new Error('Booking link expired or invalid');}
 }
 export function guestView(b) {
-  const fields=['id','reference','room_id','room_name','check_in','check_out','adults','children','guest_name','guest_email','guest_phone','requests','unit_ngn','total_ngn','requested_ngn','verified_ngn','status','payment_status','bank_snapshot','amendment','version'];
+  const fields=['id','reference','room_id','room_name','check_in','check_out','adults','children','guest_name','guest_email','guest_phone','requests','unit_ngn','total_ngn','requested_ngn','verified_ngn','status','payment_status','bank_snapshot','amendment','amendment_outcome','version'];
   return Object.fromEntries(fields.map(k=>[k,b[k]]));
 }
 export async function guestResult(b,secret) {return {booking:guestView(b),token:await signLink(b,secret)};}
@@ -156,6 +156,7 @@ export function createHandler(deps) {
       if(!staffActions.has(action)) throw new Error('Unknown action');
       if(action==='rooms.save') data=roomInput(data,deps.storageOrigin);
       if(action==='team.invite') data={...data,email:email(data.email),name:text(data.name,'staff name',2,100)};
+      if(action==='booking.amendment'&&data.approve===false) data={...data,reason:text(data.reason,'guest-facing decline reason (5–500 characters)',5,500)};
       if(['team.invite','team.update'].includes(action)&&data.can_verify&&!['manager','reservations','accounts'].includes(data.role))throw new Error('Payment verification requires a manager, reservations or payment-verifier role');
       const result=await deps.rpc('fn_staff_command',{p_user:user.id,p_action:action,p_data:data});
       deps.kick(); return respond(result);
@@ -174,7 +175,10 @@ export async function messageContent(job,booking,siteUrl,secret) {
     'guest.received':'We have received your booking request','guest.ready':'Your booking is ready for payment',
     'guest.reported':'Payment notification received','guest.confirmed':'Your reservation is confirmed','guest.updated':'Your booking change has been reviewed','guest.link':'Your replacement booking link'
   };
-  const subject=`${titles[job.kind]||'Booking update'} — ${booking.reference}`;
+  const declined=job.kind==='guest.updated'&&job.payload?.amendment_outcome?.decision==='declined';
+  const reviewed=job.kind==='guest.updated'?job.payload?.reviewed_booking:null;
+  const summary=reviewed||booking;
+  const subject=`${declined?'Change request declined':titles[job.kind]||'Booking update'} — ${booking.reference}`;
   const admin=job.kind.startsWith('management.');
   const url=admin ? `${siteUrl}/frank-n-hotel-admin.html#booking=${booking.id}` : `${siteUrl}/#booking=${encodeURIComponent(await signLink(booking,secret))}`;
   const notices={
@@ -182,9 +186,9 @@ export async function messageContent(job,booking,siteUrl,secret) {
     'guest.ready':'Availability has been checked. Open your saved booking form to view the amount requested and bank instructions.',
     'guest.reported':'We have received your payment notification. Our team will verify the transfer and confirm your reservation. This message is not proof that payment has been received.',
     'guest.confirmed':'Your reservation has been confirmed by the hotel.',
-    'guest.updated':'Open your saved booking to review the outcome. Contact the hotel if you need further assistance.',
+    'guest.updated':declined?`Your change request was declined.\nReason: ${job.payload.amendment_outcome.reason}\nThis decision kept your existing booking details and recorded payments unchanged. Open your saved booking for the latest status.`:'Open your saved booking to review the outcome. Contact the hotel if you need further assistance.',
     'guest.link':'Management has issued a new private link to your saved booking. Earlier links no longer work.'
   };
-  const textBody=[subject,'',`Guest: ${booking.guest_name}`,`Room: ${booking.room_name}`,`Stay: ${booking.check_in} to ${booking.check_out}`,'',admin?'Sign in to the admin panel, open this request and follow up with the guest. Check the hotel’s local system for availability.':notices[job.kind],'',admin?'Open booking in admin:':'Open your saved booking:',url,'',admin?'':'Keep this private link confidential.'].filter(Boolean).join('\n');
+  const textBody=[subject,'',`Guest: ${summary.guest_name}`,`Room: ${summary.room_name}`,`Stay: ${summary.check_in} to ${summary.check_out}`,'',admin?'Sign in to the admin panel, open this request and follow up with the guest. Check the hotel’s local system for availability.':notices[job.kind],'',admin?'Open booking in admin:':'Open your saved booking:',url,'',admin?'':'Keep this private link confidential.'].filter(Boolean).join('\n');
   return {subject,text:textBody};
 }
