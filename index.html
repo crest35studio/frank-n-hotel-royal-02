@@ -2,6 +2,10 @@
 
 <html lang="en">
 <head>
+<meta name="referrer" content="no-referrer">
+<script>window.__franknBookingToken=new URLSearchParams(location.hash.slice(1)).get('booking');if(window.__franknBookingToken)history.replaceState(null,'',location.pathname+location.search+'#booking');</script>
+<script src="assets/config.js"></script>
+<link rel="stylesheet" href="assets/booking.css">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" name="viewport"/>
 <meta name="theme-color" content="#0A0A0A"/>
@@ -4420,7 +4424,7 @@
 </div>
 <h2 class="sec-h2 rv">Spaces of <em>Quiet Magnificence</em></h2>
 <p class="sec-sub rv">
-        Five distinct tiers of luxury accommodation — each a private world, designed not merely for rest, but for renewal of the spirit.
+        Distinct categories of luxury accommodation — each a private world, designed not merely for rest, but for renewal of the spirit.
       </p>
 </div>
 <div class="suites-mosaic">
@@ -4436,7 +4440,7 @@
           </p>
 <div class="suite-foot">
 <div class="suite-price-wrap">
-<div class="suite-price">₦430,000</div>
+<div class="suite-price">Checking rate…</div>
 <div class="suite-per">per night · all inclusive</div>
 </div>
 <a aria-label="Discover the Royal Presidential Suite" class="suite-link" href="javascript:void(0)" onclick="openSuiteModal('s0');return false;">DISCOVER</a>
@@ -4455,7 +4459,7 @@
           </p>
 <div class="suite-foot">
 <div class="suite-price-wrap">
-<div class="suite-price">₦320,000</div>
+<div class="suite-price">Checking rate…</div>
 <div class="suite-per">per night · all inclusive</div>
 </div>
 <a aria-label="Discover the Presidential Suite" class="suite-link" href="javascript:void(0)" onclick="openSuiteModal('s1');return false;">DISCOVER</a>
@@ -4474,7 +4478,7 @@
           </p>
 <div class="suite-foot">
 <div class="suite-price-wrap">
-<div class="suite-price">₦250,000</div>
+<div class="suite-price">Checking rate…</div>
 <div class="suite-per">per night · all inclusive</div>
 </div>
 <a aria-label="Discover the Suite" class="suite-link" href="javascript:void(0)" onclick="openSuiteModal('s2');return false;">DISCOVER</a>
@@ -4493,7 +4497,7 @@
           </p>
 <div class="suite-foot">
 <div class="suite-price-wrap">
-<div class="suite-price">₦180,000</div>
+<div class="suite-price">Checking rate…</div>
 <div class="suite-per">per night · all inclusive</div>
 </div>
 <a aria-label="Discover the Executive Room" class="suite-link" href="javascript:void(0)" onclick="openSuiteModal('s3');return false;">DISCOVER</a>
@@ -4512,7 +4516,7 @@
           </p>
 <div class="suite-foot">
 <div class="suite-price-wrap">
-<div class="suite-price">₦120,000</div>
+<div class="suite-price">Checking rate…</div>
 <div class="suite-per">per night · all inclusive</div>
 </div>
 <a aria-label="Discover the Deluxe Room" class="suite-link" href="javascript:void(0)" onclick="openSuiteModal('s4');return false;">DISCOVER</a>
@@ -4531,7 +4535,7 @@
           </p>
 <div class="suite-foot">
 <div class="suite-price-wrap">
-<div class="suite-price">₦105,000</div>
+<div class="suite-price">Checking rate…</div>
 <div class="suite-per">per night · all inclusive</div>
 </div>
 <a aria-label="Discover the Standard Room" class="suite-link" href="javascript:void(0)" onclick="openSuiteModal('s5');return false;">DISCOVER</a>
@@ -4972,7 +4976,7 @@
 </div>
 <h2 class="sec-h2 rv">Reserve Your <em>Royal Experience</em></h2>
 <p class="sec-sub rv" style="max-width:540px;">
-        Three effortless steps to a beautifully prepared stay. Personalised throughout. When a live booking endpoint is connected, Royal Concierge can process requests directly here; otherwise, the form hands off cleanly for manual confirmation.
+        Choose your stay and send your request. Our team will check availability, then invite you to complete payment in the final section of this form.
       </p>
 </div>
 <div class="wrap bk-wrap">
@@ -4992,6 +4996,8 @@
 <div class="bk-dot">3</div>
 <div class="bk-node-lbl">GUEST DETAILS</div>
 </div>
+<div class="bk-conn"><div class="bk-conn-fill" id="bcf-3"></div></div>
+<div class="bk-node" id="bn-4"><div class="bk-dot">4</div><div class="bk-node-lbl">PAYMENT</div></div>
 </div>
 <!-- Success screen -->
 <div class="bk-success" id="bk-success">
@@ -5144,7 +5150,7 @@
 <!-- ─ STEP 3: Guest Details + Summary + Submit ─ -->
 <div class="bk-panel" id="bk-p3">
 <h3 class="bk-p-title"><em>Guest</em> Details</h3>
-<p class="bk-p-sub">Your information is held in the strictest confidence, used exclusively to curate your personalised stay. A confirmation will be sent to your email immediately upon submission.</p>
+<p class="bk-p-sub">Submit your details so our team can check availability. Payment instructions will appear in the final section once your request is approved.</p>
 <div class="bk-r2">
 <div class="bk-fg">
 <label class="bk-lbl" for="bk-name">FULL NAME</label>
@@ -5193,10 +5199,12 @@
 <div class="bk-nav">
 <button class="btn-bk-back" onclick="bkBack(3)">← BACK</button>
 <button class="btn-bk-next" id="btn-reserve" onclick="bkSubmit()" style="padding:16px 38px;">
-<i class="fas fa-crown" style="margin-right:9px;font-size:12px;"></i>COMPLETE ROYAL RESERVATION
+<i class="fas fa-crown" style="margin-right:9px;font-size:12px;"></i>SEND BOOKING REQUEST
             </button>
 </div>
+<div id="fn-booking-error" role="alert"></div>
 </div><!-- /step3 -->
+<div class="bk-panel" id="bk-p4" aria-live="polite"></div>
 </div><!-- /bk-shell -->
 <!-- WhatsApp alternative -->
 <div class="bk-wa-alt">
@@ -5458,16 +5466,17 @@
 <script>
 /* Supabase async loader */
 window.__sbLoaded = new Promise(function(res, rej) {
+  if(window.FRANKN_CONFIG?.preview){res(null);return;}
   function init() {
     window.__sb = supabase.createClient('https://jjrwisknstiitzwrhjnu.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impqcndpc2tuc3RpaXR6d3Joam51Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2MTI3NzgsImV4cCI6MjA4OTE4ODc3OH0.piu6gbwoBOv8uwZfoMS4hTolskRIinUl8feb5r9p9EA');
     res(window.__sb);
   }
   var s = document.createElement('script');
-  s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
+  s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
   s.onload = init;
   s.onerror = function() {
     var s2 = document.createElement('script');
-    s2.src = 'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';
+    s2.src = 'https://unpkg.com/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
     s2.onload = init;
     s2.onerror = function() { rej(new Error('sb-load-fail')); };
     document.head.appendChild(s2);
@@ -6314,16 +6323,10 @@ window.__sbLoaded = new Promise(function(res, rej) {
       phone: '+234 903 913 3776 / +234 708 133 6407',
       whatsapp: 'https://wa.me/2349039133776',
       address: '24 Council Road, Effurun GRA, Uvwie LGA 330102, Delta State, Nigeria',
-      rooms: [
-        { name: 'Royal Presidential Suite', price: 430000 },
-        { name: 'Presidential Suite', price: 320000 },
-        { name: 'Suite', price: 250000 },
-        { name: 'Executive Room', price: 180000 },
-        { name: 'Deluxe Room', price: 120000 },
-        { name: 'Standard Room', price: 105000 }
-      ]
+      rooms: []
     };
 
+    window.addEventListener('frankn:catalog',function(event){HOTEL.rooms=event.detail.map(r=>({name:r.name,price:r.price_ngn,maxGuests:r.max_guests}));});
     const state = {
       memory: loadMemory(),
       flow: null,
@@ -6410,14 +6413,14 @@ window.__sbLoaded = new Promise(function(res, rej) {
 
         /* ── Save session to Supabase ─────────────────────────── */
     async function saveRCSession(converted) {
-      if (state.saved) return;
+      if (state.saved || state.saving) return;
       if (state.messages.length < 2) return; /* Skip trivial sessions */
-      state.saved = true;
+      state.saving = true;
       try {
         const sb = window.__sb;
         if (!sb) return;
         const m = state.memory || {};
-        await sb.from('concierge_sessions').insert({
+        const {error} = await sb.from('concierge_sessions').insert({
           session_id:    state.sessionId,
           messages:      state.messages,
           room_interest: m.roomType || null,
@@ -6426,9 +6429,10 @@ window.__sbLoaded = new Promise(function(res, rej) {
           guest_phone:   m.phone   || null,
           converted:     converted || false
         });
+        if (!error) state.saved = true;
       } catch(e) {
-        /* Silent fail — never interrupt guest experience */
-      }
+        /* Keep the session retryable after a failed write. */
+      } finally { state.saving = false; }
     }
 
     /* popstate handler — phone back button closes any open overlay */
@@ -6603,17 +6607,13 @@ window.__sbLoaded = new Promise(function(res, rej) {
       saveMemory();
     }
     function recommendRoom(ctx, q) {
-      const purpose = ctx.purpose || state.memory.purpose || '';
       const guests = ctx.partySize || state.memory.partySize || 1;
-      const lower = normalize(q || '');
-      if (/(most luxurious|best room|very best|top room|vip|royal|butler|ultimate)/.test(lower)) return { room: HOTEL.rooms[0], reason: 'The Royal Presidential Suite is the hotel’s ultimate address — a private residence with dedicated butler, terrace, and the highest level of service.' };
-      if (purpose === 'business') return { room: guests >= 2 ? HOTEL.rooms[1] : HOTEL.rooms[2], reason: guests >= 2 ? 'The Suite gives extra space for a polished work trip with a companion.' : 'The Executive Room fits business travel especially well, with refined comfort and a practical work-friendly feel.' };
-      if (purpose === 'romantic') return { room: guests >= 2 ? HOTEL.rooms[1] : HOTEL.rooms[3], reason: guests >= 2 ? 'The Suite is the strongest romantic pick, with more privacy, more room, and a more elevated feel.' : 'The Deluxe Room is a calm, elegant option for a soft romantic stay.' };
-      if (purpose === 'celebration') return { room: HOTEL.rooms[0], reason: 'For a birthday, proposal, or signature celebration, the Royal Presidential Suite is the most commanding choice — dedicated butler and complete privacy.' };
-      if (purpose === 'family') return { room: guests >= 4 ? HOTEL.rooms[0] : HOTEL.rooms[1], reason: guests >= 4 ? 'The Presidential Suite gives the strongest space and comfort buffer for a family stay.' : 'The Suite is the better balanced choice for comfort, space, and privacy.' };
-      if (guests >= 3) return { room: HOTEL.rooms[1], reason: 'For more than two guests, the Suite gives a stronger comfort margin than the standard categories.' };
-      if (/(budget|affordable|best value|cheapest)/.test(lower)) return { room: HOTEL.rooms[4], reason: 'The Standard Room is the most accessible entry point while still keeping the hotel’s polished feel.' };
-      return { room: HOTEL.rooms[3], reason: 'The Deluxe Room is the safest all-round recommendation for guests who want comfort, style, and calm without overreaching.' };
+      const available = HOTEL.rooms.filter(r => r.maxGuests >= guests).sort((a,b)=>a.price-b.price);
+      if (!available.length) return null;
+      const purpose = ctx.purpose || state.memory.purpose || '';
+      const premium = /most luxurious|best room|vip|royal|butler|ultimate/.test(normalize(q || '')) || purpose === 'celebration';
+      const room = premium ? available[available.length-1] : available[0];
+      return {room, reason: premium ? 'This is the highest-priced currently published option within your guest-count limit. Management must confirm availability for your dates.' : 'This is the lowest-priced currently published option within your guest-count limit. Management must confirm availability for your dates.'};
     }
     function renderRatesCard() {
       addCard('Current Accommodation', HOTEL.rooms.map(room => ({ label: room.name, value: fmtNaira(room.price) + ' / night' })));
@@ -6872,13 +6872,14 @@ window.__sbLoaded = new Promise(function(res, rej) {
       if (field === 'room') {
         if (/recommend/.test(q)) {
           const suggestion = recommendRoom(data, value);
+          if (!suggestion) { addMsg('Please contact the hotel to check an option for this guest count. Current categories may still be loading.', 'ai'); return true; }
           data.roomType = suggestion.room.name;
           addMsg('Based on what you have shared, I recommend the ' + suggestion.room.name + '. ' + suggestion.reason, 'ai');
           addActions([{label:'Use This Room', action:'prompt', value:suggestion.room.name}, {label:'See Rates', action:'prompt', value:'Show me room rates'}]);
           return true;
         }
         const room = roomMatch(value);
-        if (!room) { addMsg('Please choose one of these: Presidential Suite, Suite, Executive Room, Deluxe Room, or Standard Room.', 'ai', 'rc-msg-error'); return true; }
+        if (!room) { addMsg('Please choose a currently published category from the booking form.', 'ai', 'rc-msg-error'); return true; }
         data.roomType = room.name;
       }
       if (field === 'transfer') {
@@ -6914,12 +6915,13 @@ window.__sbLoaded = new Promise(function(res, rej) {
       if (/(rate|price|cost|how much|accommodation|what.*room|room.*rate|suite.*rate|rate.*suite|rate.*room|tariff|pricing|fees|charges|ngn|naira|per night)/.test(q) && !/(recommend|which room is best|best room for)/.test(q)) return { text:'These are the current room categories and rates per night.', card:'rates', actions:[{label:'Find My Room', action:'prompt', value:'Recommend a room for me'},{label:'Plan My Stay', action:'prompt', value:'Help me plan my stay'},{label:'Go to Booking', action:'booking'}] };
       if (/(recommend|suggest|which room|best room|coming with|travelling with|traveling with|wife|husband|partner|family|business trip|anniversary|birthday)/.test(q)) {
         const suggestion = recommendRoom(context, question);
+        if (!suggestion) return {text:'Please contact the hotel to check an option for this guest count. Current categories may still be loading.',actions:[{label:'WhatsApp',action:'whatsapp'}]};
         mergeMemory({ roomType:suggestion.room.name });
         return { text:'I recommend the ' + suggestion.room.name + ' at ' + fmtNaira(suggestion.room.price) + ' per night. ' + suggestion.reason, actions:[{label:'Plan This Stay', action:'prompt', value:'Help me plan my stay'},{label:'Go to Booking', action:'booking'},{label:'WhatsApp', action:'whatsapp'}] };
       }
       if (/(book|reserve|reservation|availability|available room|hold a room|make a booking)/.test(q)) {
         const stayHint = state.memory.dateLabel ? 'I have saved your stay as ' + state.memory.dateLabel + '. ' : '';
-        return { text: stayHint + 'If live inventory is connected here, I can check it instantly once I have your dates and preferred room. I can also prepare a priority reservation brief for Royal Concierge immediately.', actions:[{label:'Plan A Stay', action:'prompt', value:'Help me plan my stay'},{label:'Open WhatsApp', action:'whatsapp'},{label:'Go to Booking', action:'booking'}] };
+        return { text: stayHint + 'Send a request using the booking form. Management will check availability in the hotel’s local booking system before providing payment instructions.', actions:[{label:'Plan A Stay', action:'prompt', value:'Help me plan my stay'},{label:'Open WhatsApp', action:'whatsapp'},{label:'Go to Booking', action:'booking'}] };
       }
       if (/(check-?in|check in|check-?out|check out|late checkout|early checkin|early check-in)/.test(q)) return { text:'Check-in is from 2:00 PM, and check-out is by 12:00 PM. Early check-in or late check-out can be arranged subject to availability. Breakfast is included with every room category.', actions:[{label:'Plan A Stay', action:'prompt', value:'Help me plan my stay'},{label:'WhatsApp', action:'whatsapp'}] };
       if (/(restaurant|dining|food|breakfast|pool bar|bar|cocktail|eat)/.test(q)) return { text:'Dining is built around two experiences: refined signature dining and relaxed poolside service.', card:[{label:'The Restaurant', value:'Refined all-day dining with elegant service and chef-led plates'},{label:'The Pool Bar', value:'Cocktails, chilled drinks, light bites, grilled favourites, and poolside ease'}], actions:[{label:'Reserve Pool Bar', action:'contact'},{label:'WhatsApp', action:'whatsapp'}] };
@@ -6978,7 +6980,7 @@ window.__sbLoaded = new Promise(function(res, rej) {
       if (/(when.*open|establish|found|history|how old|how long.*open|since when|start.*operating|year.*open)/.test(q)) return { text:'Frank N Hotels Royal opened in 2025, bringing a new standard of luxury hospitality to Delta State. The property was purpose-built to serve discerning guests who expect world-class comfort with authentic Nigerian warmth.', actions:[{label:'Find My Room', action:'prompt', value:'Recommend a room for me'},{label:'WhatsApp', action:'whatsapp'}] };
 
       /* ── Number of rooms / capacity ── */
-      if (/(how many room|number of room|total room|capacity|how many suite|how many guest|guest capacity)/.test(q)) return { text:'Frank N Hotels Royal offers over 50 guest rooms and suites across five distinct categories — from the Standard Room to the Presidential Suite — accommodating individual travellers, couples, families, and private delegations.', actions:[{label:'Find My Room', action:'prompt', value:'Recommend a room for me'},{label:'Go to Booking', action:'booking'}] };
+      if (/(how many room|number of room|total room|capacity|how many suite|how many guest|guest capacity)/.test(q)) return { text:'Explore the current room categories in the booking form. For a large group, contact management to check availability in the hotel’s local booking system.', actions:[{label:'Find My Room', action:'prompt', value:'Recommend a room for me'},{label:'Go to Booking', action:'booking'}] };
 
       /* ── Events / private hire ── */
       if (/(private.*event|event space|hall|private.*dinner|cocktail.*event|reception|gala|launch|private hire|hire.*hotel|book.*hotel|exclusive)/.test(q)) return { text:'Frank N Hotels Royal accommodates private events, intimate receptions, and exclusive hire requests. For bespoke event planning and availability, please contact Royal Concierge directly with your event date, type, and expected guest count.', actions:[{label:'WhatsApp', action:'whatsapp'},{label:'Contact Form', action:'contact'}] };
@@ -8378,13 +8380,13 @@ TONE: Warm, confident, concise, and Nigerian in spirit. Never stuffy. Never robo
 
   /* ── 4. Booking Form Logic ───────────────────────────── */
   let bkStep    = 1;
-  const BK_MAX  = 3;
+  const BK_MAX  = 4;
   const spVals  = { adults: 2, children: 0 };
   const SP_LIMITS = { adults:[1,6], children:[0,4] };
 
   /* Set minimum dates to today on page load */
   (function initBookingDates() {
-    const today = new Date().toISOString().split('T')[0];
+    const today = new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Lagos',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
     const ci = document.getElementById('bk-checkin');
     const co = document.getElementById('bk-checkout');
     if (ci) ci.min = today;
@@ -8537,68 +8539,8 @@ TONE: Warm, confident, concise, and Nigerian in spirit. Never stuffy. Never robo
   }
 
   async function bkSubmit() {
-    const payload = bkCollectPayload();
-    if (!payload.guestName) { alert('Please enter your full name.'); return; }
-    if (!payload.email || !/\S+@\S+\.\S+/.test(payload.email)) { alert('Please enter a valid email address.'); return; }
-    if (!payload.checkin || !payload.checkout) { alert('Please select valid stay dates.'); return; }
-    if (!payload.roomType) { alert('Please select a room category.'); return; }
-
-    const btn = document.getElementById('btn-reserve');
-    const defaultLabel = btn.textContent;
-    btn.textContent = 'PROCESSING…';
-    btn.disabled = true;
-
-    const ref = 'FNR-' + Date.now().toString(36).toUpperCase().slice(-6);
-
-    // Slug map for room name → DB slug
-    const slugMap = {
-      'Presidential Suite': 'presidential-suite',
-      'Suite': 'suite',
-      'Executive Room': 'executive-room',
-      'Deluxe Room': 'deluxe-room',
-      'Standard Room': 'standard-room'
-    };
-
-    try {
-      // Try Supabase first
-      const db = await window.__sbLoaded.catch(() => null);
-      if (db) {
-        const { error } = await db.from('bookings').insert({
-          reference:       ref,
-          room_slug:       slugMap[payload.roomType] || payload.roomType.toLowerCase().replace(/ /g,'-'),
-          room_name:       payload.roomType,
-          price_per_night: payload.nightlyRate,
-          check_in:        payload.checkin,
-          check_out:       payload.checkout,
-          adults:          payload.adults,
-          children:        payload.children,
-          total_ngn:       payload.totalEstimate,
-          guest_name:      payload.guestName,
-          guest_email:     payload.email,
-          guest_phone:     payload.phone || null,
-          occasion:        payload.purpose || null,
-          special_requests:payload.notes  || null,
-          source:          'website-booking-form',
-          status:          'pending'
-        });
-        if (!error) {
-          bkShowSuccess(ref, 'Thank you for choosing Frank N Hotels Royal. Your reservation request has been received and our Royal Concierge team will confirm within 2 hours.');
-          btn.textContent = defaultLabel; btn.disabled = false;
-          return;
-        }
-        console.warn('Supabase booking error:', error.message);
-      }
-      // WhatsApp fallback
-      bkOpenWhatsAppFallback(payload, ref);
-      bkShowSuccess(ref, 'Your reservation brief has been prepared. Royal Concierge will follow up via WhatsApp shortly.');
-    } catch (err) {
-      console.warn('Booking submit error:', err);
-      bkOpenWhatsAppFallback(payload, ref);
-      bkShowSuccess(ref, 'Your reservation brief has been prepared. Royal Concierge will follow up via WhatsApp shortly.');
-    } finally {
-      btn.textContent = defaultLabel;
-      btn.disabled = false;
-    }
+    if (!window.fnStartBooking) { alert('Booking is still loading. Please try again.'); return; }
+    return window.fnStartBooking(bkCollectPayload());
   }
 
   /* ═══════════════════════════════════════════════
@@ -8831,9 +8773,21 @@ TONE: Warm, confident, concise, and Nigerian in spirit. Never stuffy. Never robo
       }
     }
 
+    window.fnApplyCatalog = function(rooms) {
+      window.fnCatalogReady = true;
+      Object.keys(SUITE_DATA).forEach(k=>delete SUITE_DATA[k]);
+      rooms.forEach(function(r){SUITE_DATA[r.id]={room_id:r.id,name:r.name,badge:r.badge,tagline:'',desc:r.description,price:'₦'+Number(r.price_ngn).toLocaleString('en-NG'),photos:r.photos,amenities:r.amenities.map(label=>({label,icon:'fa-check'}))};});
+      if (modal.classList.contains('sm-open')) {
+        const currentRoom=SUITE_DATA[modal.dataset.roomKey];
+        if (!currentRoom) closeSuiteModal();
+        else document.getElementById('sm-price').textContent=currentRoom.price;
+      }
+    };
     window.openSuiteModal = function(key) {
+      if (!window.fnCatalogReady) { document.getElementById('fn-booking-error').textContent='Current room details are still loading. Please try again shortly.'; document.getElementById('book').scrollIntoView(); return; }
       const data = SUITE_DATA[key];
       if (!data) return;
+      modal.dataset.roomKey=key;
       lastOpener = document.activeElement;
 
       photos  = data.photos;
@@ -8841,7 +8795,7 @@ TONE: Warm, confident, concise, and Nigerian in spirit. Never stuffy. Never robo
 
       /* Populate info panel */
       document.getElementById('sm-badge').textContent   = data.badge;
-      document.getElementById('sm-modal-name').innerHTML = data.name;
+      document.getElementById('sm-modal-name').textContent = data.name;
       document.getElementById('sm-tagline').textContent  = data.tagline;
       document.getElementById('sm-desc').textContent     = data.desc;
       document.getElementById('sm-price').textContent    = data.price;
@@ -8920,181 +8874,11 @@ TONE: Warm, confident, concise, and Nigerian in spirit. Never stuffy. Never robo
     /* ════════════════════════════════════════════════════
        IN-MODAL BOOKING
     ════════════════════════════════════════════════════ */
-    var smCurrentData = null;
+    function smShowBookView(data) { closeSuiteModal(); setTimeout(function(){ window.fnSelectRoom(data.room_id); },100); }
 
-    function smShowBookView(data) {
-      smCurrentData = data;
-
-      /* Populate booking panel header */
-      var nameEl = document.getElementById('sm-bk-suite-name');
-      var priceEl = document.getElementById('sm-bk-price');
-      if (nameEl) nameEl.textContent = data.name;
-      if (priceEl) priceEl.textContent = data.price;
-
-      /* Default dates — today + tomorrow */
-      var today = new Date();
-      var tomorrow = new Date(today); tomorrow.setDate(tomorrow.getDate() + 1);
-      var fmt = function(d) {
-        return d.getFullYear() + '-' +
-               String(d.getMonth()+1).padStart(2,'0') + '-' +
-               String(d.getDate()).padStart(2,'0');
-      };
-      var ci = document.getElementById('sm-bk-checkin');
-      var co = document.getElementById('sm-bk-checkout');
-      if (ci && !ci.value) ci.value = fmt(today);
-      if (co && !co.value) co.value = fmt(tomorrow);
-
-      /* Clear fields */
-      ['sm-bk-name','sm-bk-email'].forEach(function(id) {
-        var el = document.getElementById(id);
-        if (el) el.value = '';
-      });
-      var errEl = document.getElementById('sm-bk-err');
-      if (errEl) errEl.textContent = '';
-
-      smUpdateTotal();
-      smSwitchView('sm-view-book');
-    }
-
-    function smUpdateTotal() {
-      if (!smCurrentData) return;
-      var ci = document.getElementById('sm-bk-checkin');
-      var co = document.getElementById('sm-bk-checkout');
-      var row = document.getElementById('sm-bk-total-row');
-      if (!ci || !co || !row) return;
-      var d1 = new Date(ci.value), d2 = new Date(co.value);
-      if (isNaN(d1) || isNaN(d2) || d2 <= d1) { row.textContent = ''; return; }
-      var nights = Math.round((d2 - d1) / 86400000);
-      var rawPrice = parseInt((smCurrentData.price || '').replace(/[^\d]/g,''), 10) || 0;
-      var total = rawPrice * nights;
-      row.textContent = nights + ' night' + (nights > 1 ? 's' : '') +
-        '  ·  ₦' + total.toLocaleString('en-NG') + ' total';
-    }
-
-    /* Live total update */
-    ['sm-bk-checkin','sm-bk-checkout'].forEach(function(id) {
-      var el = document.getElementById(id);
-      if (el) el.addEventListener('change', smUpdateTotal);
-    });
-
-    /* Back button */
-    var smBkBack = document.getElementById('sm-bk-back');
-    if (smBkBack) {
-      smBkBack.addEventListener('click', function() {
-        smSwitchView('sm-view-info');
-      });
-    }
-
-    /* Submit reservation */
-    var smBkSubmit = document.getElementById('sm-bk-submit');
-    if (smBkSubmit) {
-      smBkSubmit.addEventListener('click', async function() {
-        var name  = (document.getElementById('sm-bk-name').value || '').trim();
-        var email = (document.getElementById('sm-bk-email').value || '').trim();
-        var ci    = document.getElementById('sm-bk-checkin').value;
-        var co    = document.getElementById('sm-bk-checkout').value;
-        var errEl = document.getElementById('sm-bk-err');
-
-        if (!name)  { errEl.textContent = 'Please enter your name.'; return; }
-        if (!email || !email.includes('@')) { errEl.textContent = 'Please enter a valid email.'; return; }
-        if (!ci || !co) { errEl.textContent = 'Please select your dates.'; return; }
-        var d1 = new Date(ci), d2 = new Date(co);
-        if (d2 <= d1) { errEl.textContent = 'Check-out must be after check-in.'; return; }
-
-        errEl.textContent = '';
-        smBkSubmit.disabled = true;
-        smBkSubmit.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting…';
-
-        var nights = Math.round((d2 - d1) / 86400000);
-        var rawPrice = parseInt((smCurrentData.price || '').replace(/[^\d]/g,''), 10) || 0;
-        var ref = 'FNR-' + Date.now().toString(36).toUpperCase().slice(-6);
-
-        try {
-          var sb = window.__sb;
-          if (!sb) throw new Error('Connection unavailable. Please try the booking form below.');
-
-          /* Exact slug map — must match rooms.slug in Supabase */
-          var SLUG_MAP = {
-            'Royal Presidential Suite': 'Royal Presidential Suite',
-            'Presidential Suite':       'presidential-suite',
-            'Suite':                    'suite',
-            'Executive Room':           'executive-room',
-            'Deluxe Room':              'deluxe-room',
-            'Standard Room':            'standard-room'
-          };
-          var slug = SLUG_MAP[smCurrentData.name] ||
-            (smCurrentData.name||'').toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'');
-          var payload = {
-            reference:        ref,
-            room_slug:        slug,
-            room_name:        smCurrentData.name,
-            price_per_night:  rawPrice,
-            check_in:         ci,
-            check_out:        co,
-            adults:           1,
-            children:         0,
-            total_ngn:        rawPrice * nights,
-            guest_name:       name,
-            guest_email:      email,
-            guest_phone:      (document.getElementById('sm-bk-phone') ? document.getElementById('sm-bk-phone').value.trim() || null : null),
-            occasion:         null,
-            special_requests: null,
-            status:           'pending',
-            source:           'modal'
-          };
-
-          var res = await sb.from('bookings').insert(payload);
-          if (res.error) throw new Error(res.error.message);
-
-          /* Show confirmation */
-          var refEl = document.getElementById('sm-conf-ref');
-          if (refEl) refEl.textContent = 'REF: ' + ref;
-          smSwitchView('sm-view-confirm');
-
-        } catch(err) {
-          errEl.textContent = err.message || 'Submission failed. Please try again.';
-          smBkSubmit.disabled = false;
-          smBkSubmit.innerHTML = '<i class="fas fa-crown"></i> CONFIRM RESERVATION';
-        }
-      });
-    }
-
-    /* Confirmation close */
-    var smConfClose = document.getElementById('sm-conf-close');
-    if (smConfClose) {
-      smConfClose.addEventListener('click', function() {
-        closeSuiteModal();
-      });
-    }
-
-    /* ════════════════════════════════════════════════════
-       SUITE INCLUSIONS — fetch from Supabase
-       Falls back to SUITE_DATA.amenities if unavailable
-    ════════════════════════════════════════════════════ */
-    window.smFetchInclusions = async function(roomName, fallbackAmenities) {
-      var el = document.getElementById('sm-amenities');
-      if (!el) return;
-      try {
-        var sb = window.__sb;
-        if (!sb) throw new Error('no sb');
-        var res = await sb.from('rooms')
-          .select('inclusions')
-          .eq('name', roomName)
-          .single();
-        if (res.error || !res.data) throw new Error('no data');
-        var incl = res.data.inclusions;
-        if (!incl || !incl.length) throw new Error('empty');
-        el.innerHTML = incl.map(function(item) {
-          var icon = item.icon || 'fa-check';
-          var label = item.label || item;
-          return '<div class="sm-amenity"><i class="fas ' + icon + '" aria-hidden="true"></i>' + label + '</div>';
-        }).join('');
-      } catch(e) {
-        /* Fallback to hardcoded */
-        el.innerHTML = fallbackAmenities.map(function(a) {
-          return '<div class="sm-amenity"><i class="fas ' + a.icon + '" aria-hidden="true"></i>' + a.label + '</div>';
-        }).join('');
-      }
+    window.smFetchInclusions = function(name, amenities) {
+      const el=document.getElementById('sm-amenities'); el.replaceChildren();
+      amenities.forEach(function(a){const item=document.createElement('div');item.className='sm-amenity';item.textContent=a.label||a;el.append(item);});
     };
 
     function closeSuiteModal() {
@@ -10226,106 +10010,7 @@ TONE: Warm, confident, concise, and Nigerian in spirit. Never stuffy. Never robo
 })();
 </script>
 
-<!-- ═══════════════════════════════════════════
-     LIVE PRICING — fetches from Supabase rooms table
-     and updates suite tiles, booking form, and modal
-     Prices update automatically when admin changes them
-═══════════════════════════════════════════ -->
-<script>
-(function() {
-  /* Map room names to their booking form values and suite keys */
-  var SUITE_KEYS = {
-    'Royal Presidential Suite': 's0',
-    'Presidential Suite':       's1',
-    'Suite':                    's2',
-    'Executive Room':           's3',
-    'Deluxe Room':              's4',
-    'Standard Room':            's5'
-  };
 
-  function fmt(n) {
-    return '\u20A6' + Number(n).toLocaleString('en-NG');
-  }
-
-  function applyPrices(priceMap) {
-    /* 1. Suite tiles — match by .suite-nm text */
-    document.querySelectorAll('.suite-tile').forEach(function(tile) {
-      var nm = tile.querySelector('.suite-nm');
-      if (!nm) return;
-      var name = nm.textContent.trim();
-      if (priceMap[name] == null) return;
-      var priceEl = tile.querySelector('.suite-price');
-      if (priceEl) priceEl.textContent = fmt(priceMap[name]);
-    });
-
-    /* 2. Booking form — radio inputs + .sc-price sibling */
-    document.querySelectorAll('input[name="suite"]').forEach(function(inp) {
-      var name = inp.value;
-      if (priceMap[name] == null) return;
-      inp.dataset.price = priceMap[name];
-      var card = inp.closest('label') || inp.parentElement;
-      if (card) {
-        var sc = card.querySelector('.sc-price');
-        if (sc) sc.textContent = 'FROM ' + fmt(priceMap[name]) + ' / NIGHT';
-      }
-    });
-
-    /* 3. Patch openSuiteModal to fetch fresh live price on every open */
-    var origOpen = window.openSuiteModal;
-    if (origOpen && !window._smPricePatched) {
-      window._smPricePatched = true;
-      window.openSuiteModal = function(key) {
-        origOpen(key);
-        /* Fetch fresh price from Supabase every time */
-        var sb = window.__sb;
-        if (!sb) return;
-        /* Find room name from key */
-        var roomName = null;
-        for (var n in SUITE_KEYS) {
-          if (SUITE_KEYS[n] === key) { roomName = n; break; }
-        }
-        if (!roomName) return;
-        sb.from('rooms').select('price_ngn').eq('name', roomName).single()
-          .then(function(res) {
-            if (res.error || !res.data) return;
-            var live = res.data.price_ngn;
-            if (!live) return;
-            var el = document.getElementById('sm-price');
-            if (el) el.textContent = fmt(live);
-            /* Also update booking view price */
-            var bkEl = document.getElementById('sm-bk-price');
-            if (bkEl) bkEl.textContent = fmt(live);
-            /* Update smCurrentData price so total calc is correct */
-            if (window.smCurrentData) window.smCurrentData.price = fmt(live);
-          }).catch(function(){});
-      };
-    }
-
-    /* 4. Re-trigger booking total if a suite is already selected */
-    var checked = document.querySelector('input[name="suite"]:checked');
-    if (checked) checked.dispatchEvent(new Event('change'));
-  }
-
-  function fetchPrices() {
-    var sb = window.__sb;
-    if (!sb) { setTimeout(fetchPrices, 600); return; }
-    sb.from('rooms').select('name,price_ngn').then(function(res) {
-      if (res.error || !res.data || !res.data.length) return;
-      var map = {};
-      res.data.forEach(function(r) {
-        if (r.name && r.price_ngn) map[r.name] = r.price_ngn;
-      });
-      applyPrices(map);
-    }).catch(function(){});
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', fetchPrices);
-  } else {
-    fetchPrices();
-  }
-})();
-</script>
 
 <script>
 (function(){
@@ -10347,5 +10032,7 @@ TONE: Warm, confident, concise, and Nigerian in spirit. Never stuffy. Never robo
   obs.observe(foot);
 })();
 </script>
+<div id="notice" role="status" aria-live="polite"></div>
+<script type="module" src="assets/booking.mjs"></script>
 </body>
 </html>

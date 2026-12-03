@@ -1,0 +1,33 @@
+{
+  "name": "frankn-upgrade",
+  "version": "1.0.0",
+  "description": "FrankN website and administration upgrade",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "preview": "node scripts/preview.mjs",
+    "test:browser": "playwright test",
+    "check": "node scripts/check.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/crest35studio/frank-n-hotel-royal-02.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/crest35studio/frank-n-hotel-royal-02/issues"
+  },
+  "homepage": "https://github.com/crest35studio/frank-n-hotel-royal-02#readme",
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
+    "@playwright/test": "1.65.2",
+    "deno": "2.9.6",
+    "supabase": "3.5.0"
+  }
+}

@@ -1,0 +1,2 @@
+// Public connection settings only. Enable after the documented release checks.
+window.FRANKN_CONFIG={enabled:false,supabaseUrl:'https://jjrwisknstiitzwrhjnu.supabase.co',publishableKey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impqcndpc2tuc3RpaXR6d3Joam51Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2MTI3NzgsImV4cCI6MjA4OTE4ODc3OH0.piu6gbwoBOv8uwZfoMS4hTolskRIinUl8feb5r9p9EA',apiUrl:'https://jjrwisknstiitzwrhjnu.supabase.co/functions/v1/frankn-api'};
