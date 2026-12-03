@@ -5048,7 +5048,7 @@
 <!-- ─ STEP 2: Suite Selection ─ -->
 <div class="bk-panel" id="bk-p2">
 <h3 class="bk-p-title">Choose Your <em>Room</em></h3>
-<p class="bk-p-sub">Six tiers of uncompromising luxury. Every room includes complimentary breakfast, premium amenities, high-speed Wi-Fi, and Royal Concierge service. Tap VIEW to explore a room before choosing.</p>
+<p class="bk-p-sub">Choose the room category that suits your stay. Compare room details, amenities and nightly rates before making your selection.</p>
 <div class="suite-card-grid">
 
 <label class="suite-radio-lbl">
@@ -8399,7 +8399,8 @@ TONE: Warm, confident, concise, and Nigerian in spirit. Never stuffy. Never robo
     const co = document.getElementById('bk-checkout');
     if (!ci || !co || !ci.value) return;
     const nextDay = new Date(ci.value);
-    nextDay.setDate(nextDay.getDate() + 1);
+    // Date inputs are calendar dates; keep arithmetic independent of local daylight saving.
+    nextDay.setUTCDate(nextDay.getUTCDate() + 1);
     const minCo = nextDay.toISOString().split('T')[0];
     co.min = minCo;
     /* If existing checkout is now invalid, clear it */
@@ -8463,7 +8464,7 @@ TONE: Warm, confident, concise, and Nigerian in spirit. Never stuffy. Never robo
     const nights = Math.max(1, Math.round((new Date(co)-new Date(ci))/(1000*60*60*24)));
     const price  = sel ? parseInt(sel.dataset.price, 10) : 105000;
     const sName  = sel ? sel.value : '—';
-    const fmtD   = d => new Date(d).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+    const fmtD   = d => new Date(d).toLocaleDateString('en-GB',{timeZone:'UTC',day:'2-digit',month:'short',year:'numeric'});
     const fmtN   = n => '₦' + n.toLocaleString('en-NG');
 
     const set = (id, v) => { const e = document.getElementById(id); if(e) e.textContent = v; };
